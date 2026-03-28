@@ -499,31 +499,37 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 16px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.4s ease;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .surprise-modal.open {
       opacity: 1;
       pointer-events: all;
     }
     .surprise-backdrop {
-      position: absolute; inset: 0;
-      background: rgba(90, 0, 32, 0.55);
+      position: fixed; inset: 0;
+      background: rgba(90, 0, 32, 0.6);
       backdrop-filter: blur(6px);
     }
     .surprise-box {
       position: relative;
       background: linear-gradient(160deg, #fff5f8 0%, #ffe4ed 100%);
       border-radius: 24px;
-      padding: 48px 40px 40px;
-      max-width: 480px;
-      width: 92%;
+      padding: 44px 32px 36px;
+      max-width: 460px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       box-shadow: 0 30px 80px rgba(232,19,74,0.3), 0 0 0 1px rgba(232,19,74,0.15);
       text-align: center;
       transform: scale(0.85) translateY(30px);
       transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
-      overflow: hidden;
+      margin: auto;
     }
     .surprise-modal.open .surprise-box {
       transform: scale(1) translateY(0);
@@ -705,13 +711,66 @@
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
     /* ============================================
-       RESPONSIVE
+       RESPONSIVE — MOBILE
     ============================================ */
     @media (max-width: 600px) {
-      .letter-paper { padding: 40px 24px; }
+      /* general sections */
+      section { padding: 60px 16px; }
+
+      /* letter */
+      .letter-paper { padding: 36px 20px 32px; }
+      .letter-salutation { font-size: 2.2rem; }
+      .letter-body { font-size: 1rem; }
+      .letter-sign { font-size: 2rem; }
+
+      /* reasons */
+      .reasons-grid { grid-template-columns: 1fr; }
+      .reason-card { padding: 28px 20px; }
+
+      /* gallery */
       .memories-grid { grid-template-columns: repeat(2, 1fr); }
       .mem-card:nth-child(1) { grid-column: span 2; }
-      .reasons-grid { grid-template-columns: 1fr; }
+
+      /* finale */
+      .finale-title { font-size: clamp(2.2rem, 8vw, 4rem); }
+
+      /* surprise button */
+      .surprise-btn {
+        padding: 16px 28px;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        gap: 8px;
+      }
+
+      /* modal box — full width, scrollable */
+      .surprise-modal {
+        padding: 12px;
+        align-items: flex-start;
+      }
+      .surprise-box {
+        padding: 40px 20px 28px;
+        border-radius: 18px;
+        max-height: 88vh;
+        margin: auto 0;
+      }
+      .surprise-big-emoji { font-size: 3.2rem; margin-bottom: 10px; }
+      .surprise-heading { font-size: 1.7rem; }
+      .surprise-subtext { font-size: 0.9rem; }
+      .kiss-btn-new {
+        padding: 15px 16px;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+      }
+      .kiss-sweet-msg { font-size: 1.4rem; }
+      .kiss-track { margin-bottom: 20px; }
+      .surprise-top { margin-bottom: 20px; }
+    }
+
+    /* very small phones */
+    @media (max-width: 380px) {
+      .surprise-box { padding: 36px 16px 24px; }
+      .surprise-heading { font-size: 1.45rem; }
+      .kiss-btn-new { font-size: 0.7rem; padding: 14px 12px; }
     }
   </style>
 </head>
